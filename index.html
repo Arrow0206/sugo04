@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>鑽石薪水計算機</title>
+    <style>
+        /* 基礎全螢幕與背景設定 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 手機卡片容器 */
+        .container {
+            background-color: white;
+            padding: 30px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px; /* 限制最大寬度，在手機上會自動滿版 */
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+            font-size: 24px;
+        }
+
+        /* 顯示計算公式的區塊 */
+        .formula-box {
+            background-color: #f8f9fa;
+            border: 1px dashed #cbd5e1;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        /* 輸入框區塊 */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* 放大輸入框與字體，方便手機手指點擊與輸入 */
+        input[type="number"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 18px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none; /* 移除 iOS 內建陰影 */
+        }
+
+        input[type="number"]:focus {
+            border-color: #3b82f6;
+        }
+
+        /* 適合手機點擊的大按鈕 */
+        button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+            background-color: #2563eb;
+        }
+
+        /* 計算結果區塊 */
+        .result {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #166534;
+        }
+
+        .result-val {
+            color: #15803d;
+            font-size: 28px;
+            display: block;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>💎 鑽石薪水計算機</h2>
+    
+    <div class="formula-box">
+        計算公式：<br>
+        <strong>( 鑽石數量 ÷ 5000 ) × 28 = 你的薪水</strong>
+    </div>
+    
+    <div class="form-group">
+        <label for="diamonds">輸入鑽石數量：</label>
+        <input type="number" id="diamonds" inputmode="numeric" placeholder="請輸入數量" min="0">
+    </div>
+    
+    <button onclick="calculateSalary()">開始計算</button>
+    
+    <div class="result" id="resultBox" style="display: none;">
+        預估薪水
+        <span class="result-val">NT$ <span id="salaryDisplay">0</span></span>
+    </div>
+</div>
+
+<script>
+    function calculateSalary() {
